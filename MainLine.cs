@@ -6,7 +6,7 @@ public class Mainline : MonoBehaviour
 {
     private GameObject LineBody;
     public float speed;
-    private Vector3 forward_now, forward_prev;
+    private Vector3 forwardNow, forwardPrev;
     public Vector3 forward1, forward2;
     public GameObject prefab;
     // private Vector3 now_pos;
@@ -22,19 +22,19 @@ public class Mainline : MonoBehaviour
         Debug.Log("script attached object rotation: " + transform.eulerAngles);
         forward1 = new Vector3(0, 0, 0);
         forward2 = new Vector3(0, 90, 0);
-        forward_now = transform.eulerAngles;
-        forward_prev = transform.eulerAngles; // initialize forward_now before calling create_LineBody
+        forwardNow = transform.eulerAngles;
+        forwardPrev = transform.eulerAngles; // initialize forward_now before calling create_LineBody
         createLineBody(); // create the initial LineBody with correct forward_now
-        Debug.Log("forward_now: " + forward_now);
-        Debug.Log("forward_prev: " + forward_prev);
+        Debug.Log("forward_now: " + forwardNow);
+        Debug.Log("forward_prev: " + forwardPrev);
 
     }
 
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("forward_now: " + forward_now);
-        Debug.Log("forward_prev: " + forward_prev);
+        Debug.Log("forward_now: " + forwardNow);
+        Debug.Log("forward_prev: " + forwardPrev);
         if (LineBody == null)
         {
             Debug.Log("LineBody is null");
@@ -53,22 +53,22 @@ public class Mainline : MonoBehaviour
             turn();
         }
     }
-    public void turn()
+    private void turn()
     {
         prevLineBody = LineBody;
-        forward_prev = forward_now; // store the previous direction before changing
-        if (forward_now == forward1)
+        forwardPrev = forwardNow; // store the previous direction before changing
+        if (forwardNow == forward1)
         {
-            forward_now = forward2;
+            forwardNow = forward2;
         }
         else
         {
-            forward_now = forward1;
+            forwardNow = forward1;
         }
         // transform.eulerAngles = forward_now;
         createLineBody();
     }
-    public void createLineBody()
+    private void createLineBody()
     {
         if (prevLineBody == null) // first time creation
         {
@@ -78,9 +78,9 @@ public class Mainline : MonoBehaviour
         Debug.Log("prevLineBody localScale: " + prevLineBody.transform.localScale);
         Debug.Log("prevLineBody rotation: " + prevLineBody.transform.eulerAngles);
 
-        LineBody = Instantiate(prefab, prevLineBody.transform.position, forward_now == forward1 ? Quaternion.Euler(forward1) : Quaternion.Euler(forward2));
+        LineBody = Instantiate(prefab, prevLineBody.transform.position, forwardNow == forward1 ? Quaternion.Euler(forward1) : Quaternion.Euler(forward2));
         // additionally adjust position based on previous direction
-        if (forward_prev == forward1)
+        if (forwardPrev == forward1)
         {
             // add half of the previous line body's length to z position
             LineBody.transform.position = new Vector3(prevLineBody.transform.position.x, prevLineBody.transform.position.y, prevLineBody.transform.position.z + (prevLineBody.transform.localScale.z) / 2);
